@@ -1,0 +1,290 @@
+/* Stock Out Page */
+
+.available-stock-box {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    background: #f0fdf4;
+    border: 1px solid #d1fae5;
+    border-radius: 10px;
+    padding: 17px 20px;
+}
+
+.available-stock-box span {
+    display: block;
+    font-size: 12px;
+    color: #64776a;
+    margin-bottom: 7px;
+}
+
+.available-stock-box strong {
+    display: block;
+    font-size: 25px;
+    color: #166534;
+}
+
+.available-stock-box p {
+    font-size: 12px;
+    color: #64836e;
+}
+
+.available-stock-box.no-stock {
+    background: #fff7ed;
+    border-color: #fed7aa;
+}
+
+.available-stock-box.no-stock strong {
+    color: #c2410c;
+}
+
+.available-stock-box.no-stock p {
+    color: #9a3412;
+}
+
+.stock-submit-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+    .available-stock-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ======================================
+   CUSTOM DISPENSE CONFIRMATION MODAL
+====================================== */
+
+.dispense-confirm-dialog {
+    width: min(470px, calc(100% - 30px));
+    max-height: 88vh;
+    overflow-y: auto;
+
+    margin: auto;
+    padding: 0;
+
+    border: none;
+    border-radius: 20px;
+
+    background: #ffffff;
+    color: #263b30;
+
+    box-shadow: 0 25px 80px rgba(0, 50, 20, 0.25);
+
+    animation: modal-appear 0.22s ease-out;
+}
+
+.dispense-confirm-dialog::backdrop {
+    background: rgba(15, 45, 27, 0.58);
+    backdrop-filter: blur(4px);
+}
+
+.confirm-modal-content {
+    padding: 32px;
+    text-align: center;
+}
+
+/* ไอคอนด้านบน */
+.confirm-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    border-radius: 20px;
+
+    background: #dcfce7;
+    color: #15803d;
+
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* หัวข้อ */
+.confirm-label {
+    color: #16a34a;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.confirm-modal-content h2 {
+    color: #166534;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.confirm-description {
+    font-size: 13px;
+    color: #84958a;
+    line-height: 1.7;
+    margin-bottom: 23px;
+}
+
+/* กล่องข้อมูล */
+.confirm-summary {
+    padding: 15px 17px;
+
+    background: #f6faf7;
+    border: 1px solid #e3efe6;
+
+    border-radius: 12px;
+    text-align: left;
+}
+
+.confirm-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px 0;
+    border-bottom: 1px solid #e8f0ea;
+
+    font-size: 12px;
+}
+
+.confirm-row:last-child {
+    border-bottom: none;
+}
+
+.confirm-row span {
+    color: #84958a;
+}
+
+.confirm-row strong {
+    color: #365c43;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.confirm-row.highlight strong {
+    color: #15803d;
+    font-size: 17px;
+}
+
+/* รายละเอียดล็อต */
+.confirm-batches {
+    margin-top: 18px;
+    padding: 15px;
+
+    background: #f0fdf4;
+    border-radius: 11px;
+
+    text-align: left;
+}
+
+.confirm-batches>strong {
+    font-size: 12px;
+    color: #166534;
+}
+
+.confirm-batches ul {
+    margin: 10px 0 0;
+    padding-left: 20px;
+
+    color: #52715b;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ข้อความแจ้งเตือน */
+.confirm-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    margin-top: 17px;
+    padding: 12px;
+
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-radius: 9px;
+
+    color: #956b19;
+    font-size: 11px;
+    text-align: left;
+    line-height: 1.7;
+}
+
+/* ปุ่ม */
+.confirm-actions {
+    display: flex;
+    gap: 11px;
+    margin-top: 24px;
+}
+
+.confirm-actions button {
+    flex: 1;
+    min-height: 45px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.confirm-cancel-button {
+    background: #f1f5f2;
+    color: #607268;
+}
+
+.confirm-cancel-button:hover {
+    background: #e5ece7;
+}
+
+.confirm-submit-button {
+    background: #15803d;
+    color: white;
+}
+
+.confirm-submit-button:hover {
+    background: #166534;
+}
+
+.confirm-submit-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Animation */
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .confirm-modal-content {
+        padding: 23px 18px;
+    }
+
+    .confirm-modal-content h2 {
+        font-size: 20px;
+    }
+
+    .confirm-actions {
+        flex-direction: column-reverse;
+    }
+}

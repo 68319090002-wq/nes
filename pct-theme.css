@@ -1,0 +1,1459 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap');
+
+:root {
+  --pct-burgundy: #790d19;
+  --pct-dark: #4b0811;
+  --pct-gold: #efcb58;
+  --pct-cream: #faf6f1;
+  --pct-text: #33262a;
+  --pct-border: #eadcda;
+  --pct-font: 'Noto Sans Thai', 'Sarabun', 'Leelawadee UI', Tahoma, sans-serif;
+  --pct-width: 248px;
+  --primary: #790d19;
+  --primary-color: #790d19;
+  --primary-dark: #4b0811;
+  --green: #790d19;
+  --light: #f8e9e7;
+  --background: #faf6f1;
+  --text: #33262a;
+}
+html body { font-family: var(--pct-font) !important; font-size: 15px; background: var(--pct-cream) !important; color: var(--pct-text); }
+body button, body input, body select, body textarea { font-family: var(--pct-font) !important; font-size: 14px; }
+body h1 { font-size: 27px !important; line-height: 1.45; color: var(--pct-burgundy) !important; font-weight: 700; }
+body h2 { font-size: 21px; line-height: 1.45; }
+body h3 { font-size: 17px; line-height: 1.5; }
+body label, body th, body td { font-size: 14px !important; }
+body th { background: #f5e8e6 !important; color: var(--pct-dark) !important; }
+body .topbar, body .top-bar { background: #fff !important; border-color: var(--pct-border) !important; font-size: 14px !important; }
+body .panel, body .card, body .stat, body .stat-card { border-color: var(--pct-border) !important; }
+body .heading small, body .eyebrow, body .page-eyebrow { color: var(--pct-burgundy) !important; }
+body .primary, body .btn-primary, body .button-primary, body .btn-success, body button[type='submit'] { background-color: var(--pct-burgundy) !important; color: #fff !important; border-color: var(--pct-burgundy) !important; }
+body .primary:hover:not(:disabled), body .btn-primary:hover:not(:disabled), body button[type='submit']:hover:not(:disabled) { background-color: var(--pct-dark) !important; }
+body input:focus, body select:focus, body textarea:focus { border-color: var(--pct-burgundy) !important; outline: 2px solid #790d1926; }
+/* Keep alert / success / expiry status colors distinct from branding. */
+.pct-sidebar { background: linear-gradient(165deg, #790d19 0%, #4b0811 100%) !important; color: #fff !important; box-sizing: border-box; padding: 0 !important; display: flex !important; flex-direction: column !important; }
+.pct-sidebar > :not(.pct-shell) { display: none !important; }
+.pct-shell { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; padding: 18px 14px 14px; box-sizing: border-box; overflow-y: auto; }
+.pct-shell *, .pct-shell *::before, .pct-shell *::after { box-sizing: border-box; }
+.pct-brand { display: flex; gap: 10px; align-items: center; padding: 6px 1px 22px; border-bottom: 1px solid #ffffff26; }
+.pct-brand img { width: 54px; height: 54px; object-fit: contain; flex: 0 0 54px; }
+.pct-brand-copy { min-width: 0; }
+.pct-brand-copy strong { display: block; font-size: 13px !important; font-weight: 700; line-height: 1.5; color: #fff !important; }
+.pct-brand-copy small { display: block; color: var(--pct-gold) !important; font-size: 11px !important; line-height: 1.6; margin-top: 4px; }
+.pct-menu-label { margin: 20px 8px 8px; color: #efcb58 !important; font-size: 11px !important; font-weight: 600; letter-spacing: 1px; }
+.pct-nav { display: flex !important; flex-direction: column; gap: 5px; margin: 0 !important; padding: 0 !important; }
+.pct-nav [hidden] { display: none !important; }
+.pct-nav .pct-link { display: flex !important; align-items: center; justify-content: flex-start; gap: 12px; text-decoration: none !important; font-size: 14px !important; line-height: 1.5; font-weight: 500; color: #fff !important; background: transparent !important; border: 1px solid transparent; border-radius: 9px; margin: 0 !important; padding: 12px 10px !important; width: 100%; }
+.pct-link .pct-icon { width: 19px; flex: 0 0 19px; text-align: center; font-size: 17px; color: var(--pct-gold); }
+.pct-nav .pct-link:hover { background: #ffffff16 !important; }
+.pct-nav .pct-link[aria-current='page'] { background: #f7e2a1 !important; color: var(--pct-dark) !important; font-weight: 700; }
+.pct-link[aria-current='page'] .pct-icon { color: var(--pct-dark); }
+.pct-footer { margin-top: auto; padding-top: 22px; }
+.pct-account { display: flex; gap: 10px; align-items: center; border-top: 1px solid #ffffff30; padding: 15px 2px; }
+.pct-avatar { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 50%; color: var(--pct-dark); background: #f7e2a1; font-weight: 700; }
+.pct-user-copy { min-width: 0; }
+.pct-user-copy strong, .pct-user-copy small { display: block; overflow-wrap: anywhere; }
+.pct-user-copy strong { color: #fff !important; font-size: 13px; }
+.pct-user-copy small { color: #f7e2a1 !important; font-size: 11px; }
+.pct-logout { display: block; width: 100%; background: #ffffff12 !important; color: #fff !important; border: 1px solid #ffffff42 !important; border-radius: 8px; padding: 11px 8px !important; font-size: 14px !important; font-weight: 600; cursor: pointer; }
+.pct-logout:hover:not(:disabled) { background: #ffffff26 !important; }
+.pct-logout:disabled { opacity: .55; cursor: not-allowed; }
+.pct-logout[hidden], .pct-account[hidden] { display: none !important; }
+.pct-error { color: #ffe5ab; font-size: 12px; margin: 8px 0 0; }
+.pct-layout .pct-sidebar { position: fixed !important; top: 0; bottom: 0; left: 0; right: auto; width: var(--pct-width) !important; height: 100dvh !important; z-index: 40; }
+.pct-layout .pct-main { margin-left: var(--pct-width) !important; width: calc(100% - var(--pct-width)) !important; min-width: 0; flex: 1; }
+@media (max-width: 700px) {
+  .pct-layout .pct-sidebar { position: relative !important; width: 100% !important; height: auto !important; min-height: 0 !important; }
+  .pct-layout .pct-main { margin-left: 0 !important; width: 100% !important; }
+  .pct-layout .pct-sidebar-parent { display: block !important; }
+  .pct-nav { display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+/* Login and dashboard are mutually exclusive. Original app visibility remains intact. */
+body [hidden], body .pct-dashboard-view.hidden, body .pct-login-view.hidden,
+body .pct-nav .pct-link[hidden], body .pct-sidebar[hidden] { display: none !important; }
+html:not(.pct-auth-user) body .pct-dashboard-view,
+html.pct-auth-user body .pct-login-view { display: none !important; }
+html:not(.pct-auth-user) body .pct-login-view:not([hidden]):not(.hidden) {
+  width: 100% !important; max-width: none !important;
+  min-height: 100vh !important; min-height: 100dvh !important; height: auto !important;
+  padding: clamp(16px, 4vw, 48px) !important; margin: 0 !important;
+  box-sizing: border-box; border: 0 !important; border-radius: 0 !important;
+  background: radial-gradient(ellipse at 12% 10%, #f1ded6, transparent 55%), #faf6f1 !important;
+  display: grid !important; grid-template-columns: minmax(0, 960px); place-items: center; align-content: center; justify-content: center;
+}
+.pct-login-view .pct-login-card {
+  width: min(960px, 100%) !important; max-width: 960px !important;
+  margin: 0 auto !important; padding: 0 !important;
+  border: 1px solid #eadcda !important; border-radius: 22px !important; overflow: hidden;
+  box-shadow: 0 18px 65px #4b08111a !important;
+}
+.pct-login-view .pct-login-card.pct-two-panels {
+  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 !important; align-items: stretch !important;
+}
+/* Some original pages place both panels directly inside the login view. */
+html:not(.pct-auth-user) body .pct-login-view.pct-card-is-view:not([hidden]):not(.hidden) {
+  grid-template-columns: repeat(2, minmax(0, 480px)) !important;
+  grid-template-rows: auto !important; gap: 0 !important;
+  place-items: stretch !important; box-shadow: none !important;
+}
+.pct-login-view :is(.pct-login-brand-panel,.pct-login-form-panel) {
+  box-sizing: border-box !important; width: 100% !important; max-width: none !important;
+  min-width: 0 !important; margin: 0 !important; flex: none !important;
+  height: auto !important; min-height: 0 !important;
+  padding: clamp(24px, 4vw, 48px) !important;
+}
+.pct-login-view .pct-login-brand-panel {
+  background: linear-gradient(150deg, #790d19, #4b0811) !important; color: #fff !important;
+  border-radius: 0 !important;
+}
+.pct-login-view .pct-login-brand-panel :is(h1,h2,h3,p,li,span,strong,div) { color: white !important; }
+.pct-login-view .pct-login-brand-panel :is(small,.eyebrow,.login-eyebrow,.login-kicker) { color: #efcb58 !important; }
+.pct-login-view .pct-login-college { color: #f7e2a1 !important; font-size: 18px !important; font-weight: 700; margin: 0 0 18px; }
+.pct-login-view .pct-login-brand-panel .pct-login-college { color: #f7e2a1 !important; }
+.pct-login-view .pct-login-emblem { display: block !important; width: 96px !important; height: 96px !important; object-fit: contain; margin: 0 0 16px !important; }
+.pct-login-view .pct-login-form-panel { background: #fff !important; color: #33262a !important; border-radius: 0 !important; }
+.pct-login-view .pct-login-form-panel :is(h1,h2,h3,.eyebrow,.login-eyebrow,.login-kicker) { color: #790d19 !important; }
+.pct-login-view .pct-login-form-panel :is(input,select) { border-color: #d9c9c5 !important; }
+.pct-login-view .pct-login-form-panel button[type='submit'] { min-height: 44px; }
+.pct-login-view .pct-login-form-panel .pct-login-college { color: #790d19 !important; }
+.pct-login-view .pct-login-single { max-width: 480px !important; border-radius: 20px !important; }
+.pct-login-view .pct-old-login-mark { display: none !important; }
+.pct-card-is-view > .pct-login-brand-panel { border-radius: 22px 0 0 22px !important; }
+.pct-card-is-view > .pct-login-form-panel { border-radius: 0 22px 22px 0 !important; box-shadow: 0 14px 48px #4b081112; }
+@media (max-width: 700px) {
+  .pct-login-view .pct-login-card.pct-two-panels,
+  html:not(.pct-auth-user) body .pct-login-view.pct-card-is-view:not([hidden]):not(.hidden) { grid-template-columns: minmax(0, 480px) !important; }
+  .pct-card-is-view > .pct-login-brand-panel { border-radius: 20px 20px 0 0 !important; }
+  .pct-card-is-view > .pct-login-form-panel { border-radius: 0 0 20px 20px !important; }
+  .pct-login-view .pct-login-emblem { width: 72px !important; height: 72px !important; }
+}
+html.pct-auth-guest body { margin: 0 !important; }
+
+/* Print only: report layout, scoped to pages with printable-report. */
+@media print {
+  @page { size: A4 landscape; margin: 10mm 12mm; }
+  html:has(#printable-report), html:has(#printable-report) body {
+    width: 100% !important; height: auto !important; min-height: 0 !important;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important;
+    background: #fff !important; color: #000 !important;
+  }
+  html body:has(#printable-report) :is(.sidebar,.pct-sidebar,.topbar,.welcome-section,.report-filter-card,.dashboard-footer,#report-error) {
+    display: none !important;
+  }
+  html body:has(#printable-report) :is(.dashboard-layout,.pct-sidebar-parent,.dashboard-main,.pct-main,.dashboard-content,#printable-report) {
+    display: block !important; position: static !important; float: none !important;
+    width: 100% !important; max-width: none !important; min-width: 0 !important;
+    height: auto !important; min-height: 0 !important; max-height: none !important;
+    margin: 0 !important; padding: 0 !important; inset: auto !important;
+    transform: none !important; flex: none !important; overflow: visible !important;
+    background: #fff !important; box-sizing: border-box !important;
+    break-inside: auto !important; break-before: auto !important; break-after: auto !important;
+  }
+  html.pct-layout body:has(#printable-report) .pct-main {
+    margin-left: 0 !important; width: 100% !important;
+  }
+  #printable-report { font-size: 10pt !important; line-height: 1.3 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #printable-report .print-header { display: block !important; text-align: center; padding: 0 0 8px !important; margin: 0 0 10px !important; border-bottom: 1px solid #790d19; }
+  #printable-report :is(h2,h3) { color: #790d19 !important; margin: 3px 0 !important; line-height: 1.25 !important; break-after: avoid; }
+  #printable-report h2 { font-size: 13pt !important; }
+  #printable-report h3 { font-size: 11pt !important; }
+  #printable-report p { margin: 2px 0 3px !important; line-height: 1.3 !important; }
+  #printable-report .report-result-heading { display: flex !important; flex-direction: row !important; align-items: flex-end !important; margin: 8px 0 !important; break-after: avoid; }
+  #printable-report .report-summary-grid { display: grid !important; grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 6px !important; margin: 6px 0 10px !important; break-inside: avoid; }
+  #printable-report .report-stat-card { padding: 7px !important; margin: 0 !important; min-height: 0 !important; height: auto !important; background: #fff !important; box-shadow: none !important; break-inside: avoid; }
+  #printable-report .report-table-card { padding: 9px !important; margin: 0 !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; break-inside: auto !important; page-break-inside: auto !important; background: #fff !important; box-shadow: none !important; }
+  #printable-report .table-heading { margin: 0 0 6px !important; break-after: avoid; }
+  #printable-report .table-wrapper { display: block !important; width: 100% !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; height: auto !important; max-height: none !important; break-inside: auto !important; }
+  #printable-report table { width: 100% !important; border-collapse: collapse !important; margin: 0 !important; white-space: normal !important; break-inside: auto !important; }
+  #printable-report table :is(th,td) { font-size: 9.5pt !important; line-height: 1.3 !important; padding: 4px 6px !important; border: 1px solid #ccc !important; color: #000 !important; overflow-wrap: anywhere; }
+  #printable-report th { background: #f5e8e6 !important; }
+  #printable-report thead { display: table-header-group !important; }
+  #printable-report tbody { break-inside: auto !important; }
+  #printable-report tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+  #printable-report .status-badge { padding: 2px 5px !important; font-size: 8pt !important; }
+}
+
+/* =========================================
+   PCT UI FINAL ENHANCEMENT
+   Version 2.0
+========================================= */
+
+@media screen {
+
+    /* 1. Unified theme */
+    :root {
+        --pct-burgundy: #790d19;
+        --pct-dark: #4b0811;
+        --pct-gold: #efcb58;
+        --pct-cream: #faf6f1;
+        --pct-text: #33262a;
+        --pct-border: #eadcda;
+        --pct-width: 250px;
+        --pct-shadow: 0 4px 18px rgba(75, 8, 17, 0.06);
+    }
+
+    html body {
+        background: var(--pct-cream) !important;
+        color: var(--pct-text);
+        font-size: 16px !important;
+    }
+
+    /* 2. Full width content */
+    body .dashboard-layout,
+    body .dashboard-main,
+    body .pct-main {
+        background: var(--pct-cream) !important;
+    }
+
+    body .dashboard-content {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        padding: 30px !important;
+        box-sizing: border-box;
+        margin: 0 auto !important;
+    }
+
+    /* 3. Fixed dashboard sidebar */
+    @media (min-width: 701px) {
+
+        #dashboard-view:not([hidden]) {
+            display: flex !important;
+            width: 100% !important;
+            min-height: 100vh;
+            overflow: visible !important;
+        }
+
+        #dashboard-view > .sidebar {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            bottom: 0 !important;
+
+            width: var(--pct-width) !important;
+            min-width: var(--pct-width) !important;
+            max-width: var(--pct-width) !important;
+
+            height: 100vh !important;
+            height: 100dvh !important;
+            min-height: 0 !important;
+
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            z-index: 40;
+        }
+
+        #dashboard-view > .dashboard-main {
+            margin-left: var(--pct-width) !important;
+            width: calc(100% - var(--pct-width)) !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            flex: 1 1 auto !important;
+        }
+    }
+
+    /* 4. Sidebar theme */
+    body .sidebar,
+    body .pct-sidebar {
+        background: linear-gradient(
+            165deg,
+            #790d19 0%,
+            #4b0811 100%
+        ) !important;
+
+        color: #ffffff !important;
+    }
+
+    body .pct-shell {
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #a54c55 transparent;
+    }
+
+    body .pct-brand img {
+        width: 56px;
+        height: 56px;
+        flex-basis: 56px;
+    }
+
+    body .pct-brand-copy strong {
+        font-size: 14px !important;
+    }
+
+    /* 5. Menu and icon visual feedback */
+    body .pct-nav .pct-link,
+    body .sidebar-nav .nav-item {
+        min-height: 48px;
+        font-size: 15px !important;
+
+        transition:
+            background-color 0.2s ease,
+            color 0.2s ease,
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    body .pct-nav .pct-link:hover,
+    body .sidebar-nav .nav-item:hover {
+        background: rgba(255, 255, 255, 0.12) !important;
+        color: #ffffff !important;
+    }
+
+    body .pct-link .pct-icon,
+    body .nav-item .nav-icon {
+        font-size: 19px !important;
+        color: var(--pct-gold);
+        transition:
+            transform 0.2s ease,
+            color 0.2s ease;
+    }
+
+    body .pct-link:hover .pct-icon,
+    body .nav-item:hover .nav-icon {
+        transform: translateX(3px) scale(1.12);
+    }
+
+    body .pct-link:active,
+    body .nav-item:active {
+        transform: scale(0.97);
+    }
+
+    body .pct-nav .pct-link[aria-current="page"],
+    body .sidebar-nav .nav-item.active {
+        background: #f7e2a1 !important;
+        color: var(--pct-dark) !important;
+        font-weight: 700 !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    body .pct-link[aria-current="page"] .pct-icon,
+    body .nav-item.active .nav-icon {
+        color: var(--pct-dark) !important;
+    }
+
+    /* 6. Topbar */
+    body .topbar,
+    body .top-bar {
+        background: #ffffff !important;
+        border-bottom: 1px solid var(--pct-border) !important;
+    }
+
+    body .breadcrumb {
+        color: #78686b !important;
+        font-size: 14px !important;
+    }
+
+    /* 7. Typography */
+    body h1 {
+        color: var(--pct-burgundy) !important;
+        font-size: 30px !important;
+    }
+
+    body .dashboard-main h2,
+    body .dashboard-main h3,
+    body .pct-main h2,
+    body .pct-main h3 {
+        color: var(--pct-burgundy) !important;
+    }
+
+    body .section-label,
+    body .eyebrow,
+    body .page-eyebrow {
+        color: var(--pct-burgundy) !important;
+        font-size: 12px !important;
+        font-weight: 700;
+    }
+
+    body .welcome-section > div > p:last-child,
+    body .card-heading p {
+        color: #78686b !important;
+        font-size: 14px !important;
+    }
+
+    /* 8. Dashboard cards */
+    body .stat-card,
+    body .content-card,
+    body .card,
+    body .panel {
+        background: #ffffff !important;
+        border-color: var(--pct-border) !important;
+        border-radius: 14px !important;
+        box-shadow: var(--pct-shadow);
+    }
+
+    body .stat-card {
+        padding: 22px !important;
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    body .stat-card:hover {
+        transform: translateY(-4px);
+        border-color: #d4b6b8 !important;
+        box-shadow: 0 10px 24px rgba(75, 8, 17, 0.10);
+    }
+
+    body .stat-card h2 {
+        font-size: 32px !important;
+        color: var(--pct-burgundy) !important;
+    }
+
+    body .stat-card p {
+        font-size: 14px !important;
+        color: #65575a !important;
+    }
+
+    body .stat-card > span {
+        font-size: 12px !important;
+        color: #78686b !important;
+    }
+
+    /* 9. Icon feedback */
+    body .stat-icon,
+    body .card-symbol {
+        transition:
+            transform 0.2s ease,
+            background-color 0.2s ease;
+    }
+
+    body .stat-card:hover .stat-icon,
+    body .content-card:hover .card-symbol {
+        transform: scale(1.12);
+    }
+
+    body .stat-icon.green,
+    body .stat-icon.blue,
+    body .card-symbol {
+        background: #f8e9e7 !important;
+        color: var(--pct-burgundy) !important;
+    }
+
+    /* Preserve warning and expired colors */
+
+    /* 10. Tables */
+    body table {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    body table th {
+        background: #f3e6e4 !important;
+        color: var(--pct-dark) !important;
+        font-size: 14px !important;
+        padding: 14px 12px !important;
+    }
+
+    body table td {
+        color: #59494d !important;
+        font-size: 14px !important;
+        padding: 15px 12px !important;
+        border-bottom-color: #eee5e2 !important;
+    }
+
+    body table tbody tr {
+        transition: background-color 0.15s ease;
+    }
+
+    body table tbody tr:hover {
+        background: #fcf5ef;
+    }
+
+    /* 11. Button feedback */
+    body button {
+        transition:
+            background-color 0.2s ease,
+            transform 0.15s ease,
+            box-shadow 0.2s ease;
+    }
+
+    body button:not(:disabled):hover {
+        box-shadow: 0 3px 10px rgba(75, 8, 17, 0.12);
+    }
+
+    body button:not(:disabled):active {
+        transform: scale(0.97);
+    }
+
+    body button:disabled {
+        cursor: not-allowed;
+    }
+
+    body .primary-button,
+    body .btn-primary,
+    body .button-primary,
+    body .btn-success,
+    body button[type="submit"] {
+        background: var(--pct-burgundy) !important;
+        color: #ffffff !important;
+        border-color: var(--pct-burgundy) !important;
+    }
+
+    /* 12. Form controls */
+    body input,
+    body select,
+    body textarea {
+        font-size: 15px !important;
+        border-color: #d9c9c5;
+    }
+
+    body input:focus,
+    body select:focus,
+    body textarea:focus {
+        border-color: var(--pct-burgundy) !important;
+        outline: 2px solid rgba(121, 13, 25, 0.12);
+    }
+
+    body button:focus-visible,
+    body a:focus-visible {
+        outline: 3px solid var(--pct-gold);
+        outline-offset: 2px;
+    }
+
+    /* 13. Responsive layout */
+    @media (max-width: 1100px) {
+        body .dashboard-content {
+            padding: 22px !important;
+        }
+
+        body .stats-grid {
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+        }
+
+        body .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 700px) {
+        #dashboard-view {
+            flex-direction: column !important;
+        }
+
+        #dashboard-view > .sidebar {
+            position: relative !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            height: auto !important;
+            min-height: 0 !important;
+            flex-basis: auto !important;
+        }
+
+        #dashboard-view > .dashboard-main {
+            margin-left: 0 !important;
+            width: 100% !important;
+        }
+
+        body .dashboard-content {
+            padding: 16px !important;
+        }
+
+        body .stats-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+        }
+
+        body h1 {
+            font-size: 25px !important;
+        }
+    }
+
+    @media (max-width: 400px) {
+        body .stats-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* 14. Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        body .pct-link,
+        body .nav-item,
+        body .pct-icon,
+        body .nav-icon,
+        body .stat-card,
+        body .stat-icon,
+        body .card-symbol,
+        body button,
+        body table tbody tr {
+            transition: none !important;
+            animation: none !important;
+            transform: none !important;
+        }
+    }
+}
+
+/* ========================================
+   PCT SVG ICONS & VISUAL FEEDBACK
+======================================== */
+
+@media screen {
+
+    body .pct-nav .pct-link {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 50px;
+        padding: 12px 14px !important;
+        border-radius: 9px;
+        overflow: hidden;
+    }
+
+    body .pct-link[hidden],
+    body .pct-logout[hidden] {
+        display: none !important;
+    }
+
+    body .pct-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+
+        color: #efcb58;
+
+        transition:
+            transform 0.2s ease,
+            color 0.2s ease;
+    }
+
+    body .pct-icon svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+    }
+
+    body .pct-link-label {
+        flex: 1;
+        min-width: 0;
+        font-size: 15px;
+    }
+
+    /* Menu hover */
+
+    body .pct-nav .pct-link:hover {
+        background: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    body .pct-link:hover > .pct-icon {
+        transform: translateX(2px) scale(1.12);
+    }
+
+    /* Selected menu */
+
+    body .pct-nav .pct-link[aria-current="page"] {
+        background: #f7e2a1 !important;
+        color: #790d19 !important;
+        font-weight: 700;
+    }
+
+    body .pct-link[aria-current="page"] .pct-icon {
+        color: #790d19 !important;
+    }
+
+    body .pct-link[aria-current="page"]::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 10px;
+        bottom: 10px;
+        width: 4px;
+        border-radius: 0 4px 4px 0;
+        background: #790d19;
+    }
+
+    /* Arrow feedback */
+
+    body .pct-menu-arrow {
+        width: 16px;
+        height: 16px;
+        flex-basis: 16px;
+        opacity: 0;
+        transform: translateX(-5px);
+    }
+
+    body .pct-menu-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    body .pct-link:hover .pct-menu-arrow,
+    body .pct-link[aria-current="page"] .pct-menu-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Click feedback */
+
+    body .pct-link:active {
+        transform: scale(0.96);
+    }
+
+    /* Logout button */
+
+    body .pct-logout:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+    }
+
+    body .pct-logout .pct-icon {
+        width: 20px;
+        height: 20px;
+        flex-basis: 20px;
+        color: #f5e3a3;
+    }
+
+    body .pct-logout:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.16);
+    }
+
+    body .pct-logout:hover .pct-icon {
+        transform: translateX(-3px);
+    }
+
+    body .pct-logout:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        body .pct-link,
+        body .pct-icon,
+        body .pct-menu-arrow,
+        body .pct-logout {
+            transition: none !important;
+            transform: none !important;
+        }
+    }
+}
+
+/* =========================================
+   PCT FORM & MODAL THEME
+========================================= */
+
+@media screen {
+
+    /* Form labels */
+    body label {
+        color: #59494d !important;
+        font-size: 14px !important;
+        font-weight: 600;
+    }
+
+    /* Form controls */
+    body input:not([type="checkbox"]):not([type="radio"]),
+    body select,
+    body textarea {
+        border-color: #d9c9c5 !important;
+        border-radius: 8px;
+        color: #33262a;
+    }
+
+    body input:focus,
+    body select:focus,
+    body textarea:focus {
+        border-color: #790d19 !important;
+        box-shadow: 0 0 0 3px rgba(121, 13, 25, 0.08);
+    }
+
+    /* Search buttons */
+    body .search-btn,
+    body .btn-search,
+    body #searchBtn,
+    body #search-btn {
+        background: #790d19 !important;
+        color: #ffffff !important;
+        border-color: #790d19 !important;
+    }
+
+    body .search-btn:hover:not(:disabled),
+    body .btn-search:hover:not(:disabled),
+    body #searchBtn:hover:not(:disabled),
+    body #search-btn:hover:not(:disabled) {
+        background: #500811 !important;
+    }
+
+    /* Modal overlay */
+    body .modal-overlay,
+    body .modal-backdrop {
+        background: rgba(35, 18, 22, 0.55) !important;
+        backdrop-filter: blur(2px);
+    }
+
+    /* Modal surface */
+    body .modal,
+    body .modal-content,
+    body .modal-card,
+    body .modal-panel,
+    body .modal-dialog {
+        border-radius: 16px;
+    }
+
+    /* Modal headings */
+    body .modal h2,
+    body .modal h3,
+    body .modal-content h2,
+    body .modal-content h3,
+    body .modal-title,
+    body .modal-card h2,
+    body .modal-panel h2 {
+        color: #790d19 !important;
+    }
+
+    /* Close button */
+    body .modal-close,
+    body .close-modal,
+    body .close-btn {
+        background: #f3e6e4 !important;
+        color: #790d19 !important;
+        border-radius: 8px;
+        transition: background-color 0.2s ease,
+                    transform 0.2s ease;
+    }
+
+    body .modal-close:hover,
+    body .close-modal:hover,
+    body .close-btn:hover {
+        background: #ead0ce !important;
+        transform: scale(1.08);
+    }
+
+    /* Secondary buttons */
+    body .btn-secondary,
+    body .btn-cancel,
+    body .cancel-btn {
+        background: #ffffff !important;
+        color: #790d19 !important;
+        border: 1px solid #d9c9c5 !important;
+    }
+
+    body .btn-secondary:hover:not(:disabled),
+    body .btn-cancel:hover:not(:disabled),
+    body .cancel-btn:hover:not(:disabled) {
+        background: #f8e9e7 !important;
+    }
+
+    /* Modal animation */
+    @keyframes pctModalEnter {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    body .modal-overlay:not([hidden]) .modal-content {
+        animation: pctModalEnter 0.2s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        body .modal-content,
+        body .modal-close,
+        body .close-modal,
+        body .close-btn {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+}
+
+/* =========================================
+   PCT MEDICINE MANAGEMENT THEME FIX
+========================================= */
+
+@media screen {
+
+    /* ปุ่มค้นหา */
+    body #search-button.search-button {
+        background: #790d19 !important;
+        color: #ffffff !important;
+        border: 1px solid #790d19 !important;
+        border-radius: 8px;
+        min-height: 44px;
+        padding: 10px 24px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    body #search-button:hover:not(:disabled) {
+        background: #500811 !important;
+        box-shadow: 0 4px 12px rgba(121, 13, 25, 0.18);
+    }
+
+    body #search-button:active:not(:disabled) {
+        transform: scale(0.96);
+    }
+
+    /* หน้าต่าง Popup */
+    body #medicine-dialog {
+        background: #ffffff !important;
+        color: #33262a;
+        border: 1px solid #eadcda !important;
+        border-radius: 18px;
+        box-shadow: 0 20px 60px rgba(35, 18, 22, 0.22);
+        width: 680px;
+        max-width: calc(100vw - 32px);
+        max-height: calc(100dvh - 32px);
+        box-sizing: border-box;
+        overflow-y: auto;
+    }
+
+    /* พื้นหลัง Popup */
+    body #medicine-dialog::backdrop {
+        background: rgba(35, 18, 22, 0.55) !important;
+        backdrop-filter: blur(3px);
+    }
+
+    /* หัวข้อ Popup */
+    body #medicine-dialog #dialog-title {
+        color: #790d19 !important;
+        font-size: 26px !important;
+        font-weight: 700;
+    }
+
+    body #medicine-dialog .section-label {
+        color: #790d19 !important;
+    }
+
+    /* ข้อความกำกับฟอร์ม */
+    body #medicine-dialog .form-field label {
+        color: #59494d !important;
+    }
+
+    /* ช่องกรอกข้อมูล */
+    body #medicine-dialog input:not([type="hidden"]),
+    body #medicine-dialog select,
+    body #medicine-dialog textarea {
+        background: #ffffff !important;
+        border: 1px solid #d9c9c5 !important;
+        color: #33262a !important;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    body #medicine-dialog input:focus,
+    body #medicine-dialog select:focus,
+    body #medicine-dialog textarea:focus {
+        border-color: #790d19 !important;
+        box-shadow: 0 0 0 3px rgba(121, 13, 25, 0.10);
+    }
+
+    /* ปุ่มปิด Popup */
+    body #close-dialog.close-button {
+        background: #f3e6e4 !important;
+        color: #790d19 !important;
+        border-radius: 8px;
+        width: 36px;
+        height: 36px;
+        font-size: 23px;
+        transition: all 0.2s ease;
+    }
+
+    body #close-dialog:hover {
+        background: #ead0ce !important;
+        transform: scale(1.08);
+    }
+
+    /* ปุ่มยกเลิก */
+    body #cancel-button.cancel-button {
+        background: #ffffff !important;
+        color: #790d19 !important;
+        border: 1px solid #d9c9c5 !important;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    body #cancel-button:hover {
+        background: #f8e9e7 !important;
+    }
+
+    /* ปุ่มบันทึก */
+    body #save-button.save-button {
+        background: #790d19 !important;
+        color: #ffffff !important;
+        border-radius: 8px;
+    }
+
+    body #save-button:hover:not(:disabled) {
+        background: #500811 !important;
+    }
+
+    /* ป้ายจำนวนรายการยา */
+    body #medicine-count.count-badge {
+        background: #f3e6e4 !important;
+        color: #790d19 !important;
+        font-weight: 600;
+    }
+
+    /* ข้อความอธิบาย */
+    body .table-heading p {
+        color: #78686b !important;
+    }
+
+    /* ข้อความท้ายเว็บไซต์ */
+    body .dashboard-footer,
+    body .dashboard-footer span {
+        color: #78686b !important;
+    }
+
+    /* Animation ตอนเปิด Popup */
+    @keyframes pctMedicineDialogEnter {
+        from {
+            opacity: 0;
+            scale: 0.97;
+        }
+
+        to {
+            opacity: 1;
+            scale: 1;
+        }
+    }
+
+    body #medicine-dialog[open] {
+        animation: pctMedicineDialogEnter 0.2s ease-out;
+    }
+
+    /* ลด Animation ตามการตั้งค่าผู้ใช้งาน */
+    @media (prefers-reduced-motion: reduce) {
+        body #medicine-dialog[open] {
+            animation: none !important;
+        }
+
+        body #close-dialog {
+            transition: none !important;
+            transform: none !important;
+        }
+    }
+}
+
+/* =========================================
+   PCT STOCK IN UI ENHANCEMENT
+========================================= */
+
+@media screen {
+
+    /* ไอคอนหัวข้อฟอร์ม */
+    body #stock-form-section .stock-card-heading .form-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 52px;
+        height: 52px;
+
+        background: #f3e6e4 !important;
+        color: #790d19 !important;
+        border-radius: 12px;
+
+        transition:
+            transform 0.2s ease,
+            background-color 0.2s ease;
+    }
+
+    body #stock-form-section .stock-card-heading:hover .form-icon {
+        background: #ead0ce !important;
+        transform: scale(1.08);
+    }
+
+    /* หัวข้อฟอร์ม */
+    body .stock-card-heading h3 {
+        color: #790d19 !important;
+        font-size: 20px !important;
+        font-weight: 700;
+    }
+
+    /* ข้อความอธิบาย */
+    body .stock-card-heading p,
+    body .field-help,
+    body .required-note,
+    body .stock-history-card .table-heading p {
+        color: #78686b !important;
+        font-size: 13px !important;
+    }
+
+    /* เส้นแบ่งท้ายฟอร์ม */
+    body .stock-form-footer {
+        border-top: 1px solid #eadcda !important;
+    }
+
+    /* ไอคอนของปุ่ม */
+    body .stock-action-icon {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+
+        transition: transform 0.25s ease;
+    }
+
+    /* ปุ่มบันทึกรับยาเข้า */
+    body #submit-stock-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        min-width: 200px;
+        min-height: 48px;
+
+        background: #790d19 !important;
+        color: #ffffff !important;
+        border-radius: 9px;
+        font-size: 15px !important;
+        font-weight: 600;
+
+        transition:
+            background-color 0.2s ease,
+            transform 0.15s ease,
+            box-shadow 0.2s ease;
+    }
+
+    body #submit-stock-button:hover:not(:disabled) {
+        background: #500811 !important;
+        box-shadow: 0 5px 14px rgba(121, 13, 25, 0.20);
+    }
+
+    body #submit-stock-button:hover:not(:disabled)
+    .stock-action-icon {
+        transform: scale(1.15);
+    }
+
+    body #submit-stock-button:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+
+    body #submit-stock-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    /* ปุ่มรีเฟรช */
+    body #refresh-batches {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        min-height: 38px;
+        padding: 9px 16px;
+
+        background: #f3e6e4 !important;
+        color: #790d19 !important;
+        border: 1px solid #eadcda !important;
+        border-radius: 8px;
+        font-size: 14px !important;
+        font-weight: 600;
+
+        transition:
+            background-color 0.2s ease,
+            transform 0.15s ease;
+    }
+
+    body #refresh-batches:hover:not(:disabled) {
+        background: #ead0ce !important;
+    }
+
+    body #refresh-batches:hover:not(:disabled)
+    .stock-action-icon {
+        transform: rotate(90deg);
+    }
+
+    body #refresh-batches:active:not(:disabled) {
+        transform: scale(0.95);
+    }
+
+    /* ช่องกรอกข้อมูล */
+    body #stock-in-form input,
+    body #stock-in-form select {
+        min-height: 48px;
+    }
+
+    body #stock-in-form textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    /* ตารางรายการล็อตยา */
+    body .stock-history-card .table-wrapper {
+        overflow-x: auto;
+    }
+
+    /* รองรับหน้าจอขนาดเล็ก */
+    @media (max-width: 650px) {
+
+        body #submit-stock-button {
+            width: 100%;
+            min-width: 0;
+        }
+
+        body .stock-card-heading h3 {
+            font-size: 18px !important;
+        }
+
+        body .stock-card-heading p {
+            font-size: 12px !important;
+        }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+
+        body .stock-action-icon,
+        body .stock-card-heading .form-icon,
+        body #submit-stock-button,
+        body #refresh-batches {
+            transition: none !important;
+            transform: none !important;
+        }
+    }
+}
+
+/* =========================================
+   PCT STOCK OUT UI ENHANCEMENT
+========================================= */
+
+@media screen {
+
+    /* ไอคอนหัวข้อเบิกจ่ายยา */
+    body #stock-out-form-section .form-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+
+        background: #f3e6e4 !important;
+        color: #790d19 !important;
+        border-radius: 12px;
+
+        transition:
+            transform 0.2s ease,
+            background-color 0.2s ease;
+    }
+
+    body #stock-out-form-section
+    .stock-card-heading:hover .form-icon {
+        background: #ead0ce !important;
+        transform: scale(1.08);
+    }
+
+    /* จัดขนาดฟอร์มให้ตรงกับหน้ารับยาเข้า */
+    body #stock-out-form input,
+    body #stock-out-form select {
+        min-height: 48px;
+    }
+
+    body #stock-out-form textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    /* ปุ่มรีเฟรช */
+    body #refresh-availability {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        min-height: 38px;
+        padding: 9px 16px;
+
+        background: #f3e6e4 !important;
+        color: #790d19 !important;
+        border: 1px solid #eadcda !important;
+        border-radius: 8px;
+
+        font-size: 14px !important;
+        font-weight: 600;
+
+        transition:
+            background-color 0.2s ease,
+            transform 0.15s ease;
+    }
+
+    body #refresh-availability:hover:not(:disabled) {
+        background: #ead0ce !important;
+    }
+
+    body #refresh-availability:hover:not(:disabled)
+    .stock-action-icon {
+        transform: rotate(90deg);
+    }
+
+    body #refresh-availability:active:not(:disabled) {
+        transform: scale(0.95);
+    }
+
+    /* จัดปุ่มรีเฟรชให้อยู่ด้านขวา */
+    body .stock-history-card .table-heading:has(#refresh-availability) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    /* Loading Spinner */
+    body .stock-loading-spinner {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+
+        animation: pctStockLoading 0.7s linear infinite;
+    }
+
+    body .stock-loading-spinner[hidden] {
+        display: none !important;
+    }
+
+    body #stock-out-form
+    #submit-stock-button[aria-busy="true"]
+    .stock-action-icon {
+        display: none;
+    }
+
+    @keyframes pctStockLoading {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* =====================================
+       GREEN CONFIRMATION POPUP FEEDBACK
+       คงสีและขนาดเดิมทั้งหมด
+    ===================================== */
+
+    /* Animation เมื่อเปิด Popup */
+    body #dispense-confirm-dialog[open] {
+        animation: pctDispenseAppear 0.25s ease-out;
+    }
+
+    @keyframes pctDispenseAppear {
+        from {
+            opacity: 0;
+            transform: translateY(10px) scale(0.97);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    /* Animation เครื่องหมายถูก */
+    body #dispense-confirm-dialog[open] .confirm-icon {
+        animation: pctConfirmIcon 0.4s ease-out;
+    }
+
+    @keyframes pctConfirmIcon {
+        0% {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        65% {
+            opacity: 1;
+            transform: scale(1.08);
+        }
+
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    /* Highlight รายละเอียด */
+    body #dispense-confirm-dialog .confirm-row {
+        transition: background-color 0.2s ease;
+        border-radius: 5px;
+    }
+
+    body #dispense-confirm-dialog .confirm-row:hover {
+        background: #e5f6ea;
+    }
+
+    /* Highlight รายการล็อตยา */
+    body #dispense-confirm-dialog .confirm-batches li {
+        transition:
+            color 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    body #dispense-confirm-dialog .confirm-batches li:hover {
+        color: #166534;
+        transform: translateX(3px);
+    }
+
+    /* Visual Feedback ปุ่ม Popup */
+    body #dispense-confirm-dialog .confirm-actions button {
+        transition:
+            background-color 0.2s ease,
+            transform 0.15s ease,
+            box-shadow 0.2s ease;
+    }
+
+    /* ปุ่มยืนยัน: คงสีเขียว */
+    body #dispense-confirm-dialog #confirm-dispense:hover:not(:disabled) {
+        background: #166534 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(21, 128, 61, 0.25);
+    }
+
+    /* ปุ่มยกเลิก: คงสีเดิม */
+    body #dispense-confirm-dialog #cancel-dispense:hover:not(:disabled) {
+        background: #e5ece7 !important;
+        transform: translateY(-2px);
+    }
+
+    /* เอฟเฟกต์เมื่อคลิก */
+    body #dispense-confirm-dialog
+    .confirm-actions button:active:not(:disabled) {
+        transform: scale(0.96);
+        box-shadow: none;
+    }
+
+    /* รองรับการใช้งานผ่าน Keyboard */
+    body #dispense-confirm-dialog
+    .confirm-actions button:focus-visible {
+        outline: 3px solid #86efac;
+        outline-offset: 3px;
+    }
+
+    /* ลด Animation ตามการตั้งค่าผู้ใช้ */
+    @media (prefers-reduced-motion: reduce) {
+
+        body #dispense-confirm-dialog,
+        body #dispense-confirm-dialog .confirm-icon,
+        body #dispense-confirm-dialog .confirm-row,
+        body #dispense-confirm-dialog .confirm-actions button,
+        body #dispense-confirm-dialog .confirm-batches li,
+        body #stock-out-form-section .form-icon,
+        body #refresh-availability,
+        body #refresh-availability .stock-action-icon,
+        body .stock-loading-spinner {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+        }
+    }
+}

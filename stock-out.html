@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>เบิกจ่ายยา | College Infirmary</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/stock-in.css">
+    <link rel="stylesheet" href="/css/stock-out.css">
+
+    <script src="/js/stock-out.js" defer></script>
+
+    <!-- PCT Theme -->
+    <link rel="stylesheet" href="/css/pct-theme.css">
+    <script src="/js/pct-theme.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">✚</div>
+                <div>
+                    <strong>COLLEGE</strong>
+                    <span>INFIRMARY APP</span>
+                </div>
+            </div>
+
+            <div class="nav-heading">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="/" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span class="nav-text">ภาพรวมคลังยา</span>
+                </a>
+
+                <a href="/medicines.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span class="nav-text">จัดการข้อมูลยา</span>
+                </a>
+
+                <a href="/stock-in.html" class="nav-item">
+                    <span class="nav-icon">＋</span>
+                    <span class="nav-text">รับยาเข้า</span>
+                </a>
+
+                <a href="/stock-out.html" class="nav-item active">
+                    <span class="nav-icon">↗</span>
+                    <span class="nav-text">เบิกจ่ายยา</span>
+                </a>
+
+                <a href="/alerts.html" class="nav-item">
+                    <span class="nav-icon">◷</span>
+                    <span class="nav-text">แจ้งเตือนยา</span>
+                </a>
+
+                <a href="/reports.html" class="nav-item">
+                    <span class="nav-icon">▥</span>
+                    <span class="nav-text">รายงาน</span>
+                </a>
+                <a href="/users.html" class="nav-item" data-admin-only>
+                    <span class="nav-icon">♙</span>
+                    <span class="nav-text">จัดการผู้ใช้งาน</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="user-avatar">U</div>
+                    <div class="user-information">
+                        <strong id="sidebar-user-name">ผู้ใช้งาน</strong>
+                        <span id="sidebar-user-role">ผู้ใช้งาน</span>
+                    </div>
+                </div>
+
+                <button id="logout-button" class="logout-button">
+                    ⇥ ออกจากระบบ
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="topbar">
+                <span class="breadcrumb">
+                    หน้าหลัก / จัดการคลังยา / เบิกจ่ายยา
+                </span>
+
+                <div class="topbar-user">
+                    <span class="online-dot"></span>
+                    <span id="topbar-user-name">ผู้ใช้งาน</span>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <div class="welcome-section">
+                    <div>
+                        <p class="section-label">STOCK OUT MANAGEMENT</p>
+                        <h1>เบิกจ่ายยา</h1>
+                        <p>บันทึกข้อมูลการเบิกจ่ายยาและตรวจสอบจำนวนยาคงเหลือ</p>
+                    </div>
+                </div>
+
+                <div id="page-message" class="page-message" hidden></div>
+
+                <!-- แบบฟอร์มเบิกจ่าย -->
+                <section id="stock-out-form-section" class="content-card">
+
+                    <div class="stock-card-heading">
+                        <div class="form-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
+
+                                <path d="M3 7h18v14H3z" />
+                                <path d="M3 7l3-4h12l3 4" />
+                                <path d="M12 18v-8" />
+                                <path d="m8 14 4-4 4 4" />
+
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>ข้อมูลการเบิกจ่ายยา</h3>
+                            <p>กรอกข้อมูลตามรายการเบิกและตรวจสอบจำนวนยาก่อนบันทึก</p>
+                        </div>
+                    </div>
+
+                    <form id="stock-out-form">
+
+                        <div class="stock-form-grid">
+
+                            <div class="form-field full-field">
+                                <label for="medicine-id">เลือกชื่อยา *</label>
+
+                                <select id="medicine-id" required>
+                                    <option value="">กำลังโหลดข้อมูลยา...</option>
+                                </select>
+                            </div>
+
+                            <!-- แสดงสต็อกพร้อมเบิก -->
+                            <div class="available-stock-box full-field">
+                                <div>
+                                    <span>จำนวนยาที่พร้อมเบิก</span>
+                                    <strong id="available-stock">-</strong>
+                                </div>
+
+                                <p id="availability-message">
+                                    กรุณาเลือกยาเพื่อตรวจสอบจำนวนคงเหลือ
+                                </p>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="quantity">จำนวนที่ต้องการเบิก *</label>
+
+                                <input type="number" id="quantity" min="1" max="1000000000" step="1" required
+                                    placeholder="กรอกจำนวน">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="reference-no">
+                                    เลขที่เอกสารอ้างอิง
+                                </label>
+
+                                <input type="text" id="reference-no" maxlength="80" placeholder="เช่น OUT001">
+                            </div>
+
+                            <div class="form-field full-field">
+                                <label for="note">หมายเหตุเพิ่มเติม</label>
+
+                                <textarea id="note" rows="3" maxlength="500"
+                                    placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"></textarea>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stock-form-footer">
+
+                            <p class="required-note">
+                                * จำเป็นต้องกรอกข้อมูล
+                            </p>
+
+                            <button type="submit" id="submit-stock-button" class="primary-button stock-submit-button">
+
+                                <svg class="stock-action-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2z" />
+                                    <path d="M7 3v7h10V3" />
+                                    <path d="M7 21v-7h10v7" />
+
+                                </svg>
+
+                                <span class="stock-loading-spinner" aria-hidden="true" hidden></span>
+
+                                <span id="stock-out-submit-text">
+                                    บันทึกการเบิกจ่าย
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- รายการล็อตยาที่พร้อมเบิก -->
+                <section class="content-card stock-history-card">
+
+                    <div class="table-heading">
+
+                        <div>
+                            <h3>รายการล็อตยาที่พร้อมเบิก</h3>
+                            <p>เรียงลำดับตามวันหมดอายุตามหลัก FEFO</p>
+                        </div>
+
+                        <button id="refresh-availability" type="button" class="refresh-button">
+
+                            <svg class="stock-action-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+
+                                <path d="M20 7v5h-5" />
+                                <path d="M4 17v-5h5" />
+                                <path d="M6 8a7 7 0 0 1 12-2l2 6" />
+                                <path d="M18 16a7 7 0 0 1-12 2l-2-6" />
+
+                            </svg>
+
+                            <span>รีเฟรช</span>
+
+                        </button>
+
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>เลขล็อต</th>
+                                    <th>วันหมดอายุ</th>
+                                    <th>จำนวนคงเหลือ</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="available-batch-body">
+                                <tr>
+                                    <td colspan="3" class="empty-state">
+                                        กรุณาเลือกยา
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <!-- ประวัติการทำรายการ -->
+                <section class="content-card stock-history-card">
+
+                    <div class="table-heading">
+                        <div>
+                            <h3>ประวัติการเบิกจ่ายล่าสุด</h3>
+                            <p>ตรวจสอบรายการเบิกจ่ายในคลังยา</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>วันที่</th>
+                                    <th>เลขที่เอกสาร</th>
+                                    <th>ประเภท</th>
+                                    <th>จำนวน</th>
+                                    <th>ผู้บันทึก</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="transaction-table-body">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        กำลังโหลดข้อมูล...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    College Infirmary Pharmacy App
+                    <span>ระบบจัดการคลังยาในห้องพยาบาลของวิทยาลัย</span>
+                </footer>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Popup ยืนยันการเบิกยา -->
+    <dialog id="dispense-confirm-dialog" class="dispense-confirm-dialog" aria-labelledby="confirm-title">
+
+        <div class="confirm-modal-content">
+
+            <div class="confirm-icon">
+                ✓
+            </div>
+
+            <p class="confirm-label">CONFIRM STOCK OUT</p>
+
+            <h2 id="confirm-title">
+                ยืนยันการเบิกจ่ายยา
+            </h2>
+
+            <p class="confirm-description">
+                กรุณาตรวจสอบรายละเอียดก่อนยืนยันการเบิกยา
+            </p>
+
+            <!-- ข้อมูลรายการเบิก -->
+            <div class="confirm-summary">
+
+                <div class="confirm-row">
+                    <span>ชื่อยา</span>
+                    <strong id="confirm-medicine-name">-</strong>
+                </div>
+
+                <div class="confirm-row highlight">
+                    <span>จำนวนที่ต้องการเบิก</span>
+                    <strong id="confirm-quantity">-</strong>
+                </div>
+
+                <div class="confirm-row">
+                    <span>จำนวนพร้อมเบิกก่อนทำรายการ</span>
+                    <strong id="confirm-available">-</strong>
+                </div>
+
+                <div class="confirm-row">
+                    <span>จำนวนคงเหลือหลังเบิก</span>
+                    <strong id="confirm-remaining">-</strong>
+                </div>
+
+                <div class="confirm-row">
+                    <span>เลขที่เอกสาร</span>
+                    <strong id="confirm-reference">-</strong>
+                </div>
+
+            </div>
+
+            <!-- รายละเอียดล็อตยา -->
+            <div class="confirm-batches">
+                <strong>ล็อตยาที่ระบบจะเบิกตามหลัก FEFO</strong>
+                <ul id="confirm-batch-list"></ul>
+            </div>
+
+            <div class="confirm-notice">
+                <span>ⓘ</span>
+                เมื่อกดยืนยัน ระบบจะบันทึกประวัติและปรับจำนวนยาคงเหลือทันที
+            </div>
+
+            <!-- ปุ่ม -->
+            <div class="confirm-actions">
+
+                <button type="button" id="cancel-dispense" class="confirm-cancel-button">
+                    ยกเลิก
+                </button>
+
+                <button type="button" id="confirm-dispense" class="confirm-submit-button">
+                    ✓ ยืนยันการเบิกยา
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

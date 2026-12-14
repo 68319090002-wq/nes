@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>College Infirmary Pharmacy App</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- PCT Theme -->
+    <link rel="stylesheet" href="/css/pct-theme.css">
+
+    <!-- Login UI -->
+    <link rel="stylesheet" href="/css/login-ui.css">
+
+    <!-- JavaScript -->
+    <script src="/js/app.js" defer></script>
+
+    <script src="/js/pct-theme.js" defer></script>
+
+    <script src="/js/login-ui.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- หน้าเข้าสู่ระบบ -->
+    <main id="auth-shell" class="page-container">
+        <section class="brand-panel">
+            <div class="brand-icon">✚</div>
+            <p class="brand-subtitle">COLLEGE INFIRMARY</p>
+            <h1>PHARMACY APP</h1>
+            <p class="brand-description">
+                ระบบบริหารจัดการคลังยา สำหรับห้องพยาบาลของวิทยาลัย
+            </p>
+
+            <div class="brand-features">
+                <div>✓ จัดการข้อมูลยาอย่างเป็นระบบ</div>
+                <div>✓ ตรวจสอบจำนวนยาคงเหลือ</div>
+                <div>✓ แจ้งเตือนยาใกล้หมดอายุ</div>
+                <div>✓ ตรวจสอบประวัติการเบิกจ่าย</div>
+            </div>
+
+            <p class="brand-footer">
+                COLLEGE HEALTHCARE MANAGEMENT SYSTEM
+            </p>
+        </section>
+
+        <section class="form-panel">
+            <div id="loading-view" class="loading-view">
+                กำลังตรวจสอบระบบ...
+            </div>
+
+            <!-- สร้างบัญชี Admin ครั้งแรก -->
+            <section id="setup-view" hidden>
+                <div class="form-icon">✚</div>
+                <p class="section-label">FIRST TIME SETUP</p>
+                <h2>สร้างบัญชีผู้ดูแลระบบ</h2>
+                <p class="form-description">
+                    กรุณาสร้างบัญชี Admin เพื่อเริ่มใช้งาน
+                </p>
+
+                <form id="setup-form">
+                    <label for="setup-name">ชื่อ-นามสกุล</label>
+                    <input id="setup-name" required maxlength="80" placeholder="กรอกชื่อ-นามสกุล">
+
+                    <label for="setup-username">ชื่อผู้ใช้งาน</label>
+                    <input id="setup-username" required minlength="3" maxlength="30" autocomplete="username"
+                        placeholder="เช่น admin01">
+
+                    <label for="setup-password">รหัสผ่าน</label>
+                    <input id="setup-password" type="password" required minlength="10" maxlength="72"
+                        autocomplete="new-password">
+
+                    <label for="confirm-password">ยืนยันรหัสผ่าน</label>
+                    <input id="confirm-password" type="password" required minlength="10" maxlength="72"
+                        autocomplete="new-password">
+
+                    <p id="setup-message" class="message" role="alert"></p>
+                    <button type="submit" class="primary-button">
+                        สร้างบัญชีผู้ดูแลระบบ
+                    </button>
+                </form>
+            </section>
+
+            <!-- เข้าสู่ระบบ -->
+            <section id="login-view" hidden>
+                <div class="form-icon">✚</div>
+                <p class="section-label">WELCOME BACK</p>
+                <h2>เข้าสู่ระบบ</h2>
+                <p class="form-description">
+                    กรุณากรอกข้อมูลเพื่อเข้าสู่ระบบคลังยา
+                </p>
+
+                <form id="login-form">
+                    <label for="login-username">ชื่อผู้ใช้งาน</label>
+                    <input id="login-username" required autocomplete="username" placeholder="กรอกชื่อผู้ใช้งาน">
+
+                    <label for="login-password">รหัสผ่าน</label>
+                    <input id="login-password" type="password" required autocomplete="current-password"
+                        placeholder="กรอกรหัสผ่าน">
+
+                    <p id="login-message" class="message" role="alert"></p>
+                    <button type="submit" class="primary-button">
+                        เข้าสู่ระบบ
+                    </button>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <!-- Dashboard -->
+    <main id="dashboard-view" class="dashboard-layout" hidden>
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">✚</div>
+                <div>
+                    <strong>COLLEGE</strong>
+                    <span>INFIRMARY APP</span>
+                </div>
+            </div>
+
+            <div class="nav-heading">MAIN MENU</div>
+
+
+            <nav class="sidebar-nav">
+
+                <a href="/" class="nav-item active">
+                    <span class="nav-icon">▦</span>
+                    <span class="nav-text">ภาพรวมคลังยา</span>
+                </a>
+
+                <a href="/medicines.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span class="nav-text">จัดการข้อมูลยา</span>
+                </a>
+
+                <a href="/stock-in.html" class="nav-item">
+                    <span class="nav-icon">＋</span>
+                    <span class="nav-text">รับยาเข้า</span>
+                </a>
+
+                <a href="/stock-out.html" class="nav-item">
+                    <span class="nav-icon">↗</span>
+                    <span class="nav-text">เบิกจ่ายยา</span>
+                </a>
+
+                <a href="/alerts.html" class="nav-item">
+                    <span class="nav-icon">◷</span>
+                    <span class="nav-text">แจ้งเตือนยา</span>
+                </a>
+
+                <a href="/reports.html" class="nav-item">
+                    <span class="nav-icon">▥</span>
+                    <span class="nav-text">รายงาน</span>
+                </a>
+                <a href="/users.html" class="nav-item" data-admin-only>
+                    <span class="nav-icon">♙</span>
+                    <span class="nav-text">จัดการผู้ใช้งาน</span>
+                </a>
+            </nav>
+
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="user-avatar">U</div>
+                    <div class="user-information">
+                        <strong id="sidebar-user-name">ผู้ใช้งาน</strong>
+                        <span id="sidebar-user-role">Admin</span>
+                    </div>
+                </div>
+
+                <button id="logout-button" class="logout-button">
+                    ⇥ ออกจากระบบ
+                </button>
+            </div>
+        </aside>
+
+        <section class="dashboard-main">
+
+            <header class="topbar">
+                <div>
+                    <span class="breadcrumb">หน้าหลัก / ภาพรวมคลังยา</span>
+                </div>
+                <div class="topbar-user">
+                    <span class="online-dot"></span>
+                    <span id="topbar-user-name">ผู้ใช้งาน</span>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+
+                <div class="welcome-section">
+                    <div>
+                        <p class="section-label">COLLEGE INFIRMARY</p>
+                        <h1>ภาพรวมคลังยา</h1>
+                        <p>ยินดีต้อนรับเข้าสู่ระบบบริหารจัดการคลังยา</p>
+                    </div>
+                    <div class="today-date" id="today-date"></div>
+                </div>
+
+                <div id="dashboard-error" class="dashboard-error" hidden>
+                    ไม่สามารถโหลดข้อมูลได้
+                </div>
+
+                <!-- การ์ดสรุปข้อมูล -->
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon green">▤</div>
+                        <p>รายการยาทั้งหมด</p>
+                        <h2 id="stat-medicines">0</h2>
+                        <span>รายการยา</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue">▥</div>
+                        <p>จำนวนยาคงเหลือ</p>
+                        <h2 id="stat-units">0</h2>
+                        <span>หน่วย</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon orange">⚠</div>
+                        <p>ยาใกล้หมด / หมดสต็อก</p>
+                        <h2 id="stat-low-stock">0</h2>
+                        <span>รายการยา</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon red">◷</div>
+                        <p>ล็อตยาหมดอายุ</p>
+                        <h2 id="stat-expired">0</h2>
+                        <span>ล็อต</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple">◴</div>
+                        <p>ล็อตยาใกล้หมดอายุ</p>
+                        <h2 id="stat-expiring">0</h2>
+                        <span>ภายใน 90 วัน</span>
+                    </article>
+
+                </section>
+
+                <!-- ตารางและแจ้งเตือน -->
+                <section class="dashboard-grid">
+
+                    <article class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>ยาใกล้หมดสต็อก</h3>
+                                <p>รายการยาที่ต้องตรวจสอบ</p>
+                            </div>
+                            <span class="card-symbol">⚠</span>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ชื่อยา</th>
+                                        <th>คงเหลือพร้อมเบิก</th>
+                                        <th>ขั้นต่ำ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="low-stock-body">
+                                    <tr>
+                                        <td colspan="3" class="empty-state">
+                                            กำลังโหลดข้อมูล...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>แจ้งเตือนวันหมดอายุ</h3>
+                                <p>ตรวจสอบล็อตยาที่ใกล้หมดอายุ</p>
+                            </div>
+                            <span class="card-symbol">◷</span>
+                        </div>
+
+                        <div id="expiry-list" class="alert-list">
+                            <p class="empty-state">กำลังโหลดข้อมูล...</p>
+                        </div>
+                    </article>
+
+                    <article class="content-card full-width">
+                        <div class="card-heading">
+                            <div>
+                                <h3>ประวัติการรับเข้าและเบิกจ่ายล่าสุด</h3>
+                                <p>รายการดำเนินงานในคลังยา</p>
+                            </div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>วันที่</th>
+                                        <th>เลขที่รายการ</th>
+                                        <th>ประเภท</th>
+                                        <th>จำนวนรายการยา</th>
+                                        <th>ผู้บันทึก</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transaction-body">
+                                    <tr>
+                                        <td colspan="5" class="empty-state">
+                                            กำลังโหลดข้อมูล...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    College Infirmary Pharmacy App
+                    <span>ระบบจัดการคลังยาในห้องพยาบาลของวิทยาลัย</span>
+                </footer>
+
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

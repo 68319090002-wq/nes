@@ -1,0 +1,271 @@
+
+/* Medicine Management */
+
+.sidebar-nav a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.medicine-toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 230px;
+}
+
+.filter-box {
+    width: 220px;
+}
+
+.search-box label,
+.filter-box label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #405b49;
+}
+
+.search-box input,
+.filter-box select {
+    width: 100%;
+    height: 43px;
+    padding: 0 13px;
+    border: 1px solid #dce8df;
+    border-radius: 8px;
+    background: white;
+    outline: none;
+    font-size: 13px;
+}
+
+.search-box input:focus,
+.filter-box select:focus {
+    border-color: #16a34a;
+}
+
+.search-button {
+    height: 43px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 8px;
+    background: #166534;
+    color: white;
+    cursor: pointer;
+}
+
+.search-button:hover {
+    background: #15803d;
+}
+
+.add-button {
+    width: auto;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.table-heading h3 {
+    font-size: 17px;
+    color: #245a39;
+    margin-bottom: 6px;
+}
+
+.table-heading p {
+    font-size: 12px;
+    color: #94a39a;
+}
+
+.count-badge {
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.action-group {
+    display: flex;
+    gap: 6px;
+}
+
+.action-button {
+    border: none;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.edit-button {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.disable-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.action-button:hover {
+    filter: brightness(0.96);
+}
+
+.page-message {
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.page-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Modal */
+.medicine-dialog {
+    width: min(650px, calc(100% - 28px));
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: auto;
+    border: none;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+}
+
+.medicine-dialog::backdrop {
+    background: rgba(20, 45, 30, 0.5);
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.dialog-header h2 {
+    color: #166534;
+    font-size: 23px;
+}
+
+.close-button {
+    border: none;
+    background: #f1f5f2;
+    color: #53665a;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #405b49;
+    margin-bottom: 8px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dce8df;
+    border-radius: 8px;
+    background: white;
+    outline: none;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #16a34a;
+}
+
+.full-field {
+    grid-column: 1 / -1;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.cancel-button {
+    padding: 12px 22px;
+    border-radius: 8px;
+    border: 1px solid #dce8df;
+    background: white;
+    color: #52645a;
+    cursor: pointer;
+}
+
+.save-button {
+    width: auto;
+    margin: 0;
+    padding: 12px 22px;
+}
+
+.message {
+    min-height: 20px;
+}
+
+@media (max-width: 600px) {
+    .filter-box {
+        width: 100%;
+    }
+
+    .search-button {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-field {
+        grid-column: auto;
+    }
+
+    .medicine-dialog {
+        padding: 20px;
+    }
+
+    .table-heading {
+        align-items: flex-start;
+    }
+}
